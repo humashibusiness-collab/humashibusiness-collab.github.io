@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ITパスポートで迷いやすい、似ている用語の見分け方（セキュリティ編） | Humashi Labs</title>
+<meta name="description" content="ウイルス・ワーム・トロイの木馬、IDS・IPS・WAF、共通鍵と公開鍵など、ITパスポート試験で迷いやすいセキュリティの用語を、違いの一点で見分けます。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}.box p{margin:4px 0}.promo{margin-top:40px;border:1px solid var(--accent);border-radius:12px;padding:16px 18px}</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="./">Humashi <span>Labs</span></a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="./#works">作品</a>
+      <a href="playable.html">Playable ads</a>
+      <a href="press.html">配信・取材の方へ</a>
+      <a href="privacy.html">プライバシー</a>
+      <a href="./#contact">連絡先</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="hero">
+    <h1>ITパスポートで迷いやすい、似ている用語の見分け方（セキュリティ編）</h1>
+    <p class="meta">2026-12-02　Humashi Labs</p>
+  </div>
+
+  <p>ITパスポート試験のセキュリティの問題では、似た名前の用語を並べて「どれが正しいか」を聞くものがよく出ます。ここでは、迷いやすい組み合わせを「違いの一点」で見分けられるようにまとめます。</p>
+
+  <h2>ウイルス・ワーム・トロイの木馬</h2>
+  <ul>
+    <li><b>ウイルス</b>：ほかのプログラムやファイルに<b>くっついて</b>広がる。単独では動けない。</li>
+    <li><b>ワーム</b>：<b>単独で</b>自分をコピーし、ネットワークを通じて広がる。</li>
+    <li><b>トロイの木馬</b>：役に立つソフトの<b>ふりをして</b>入り込む。自分を増やす働きは持たない。</li>
+  </ul>
+  <p>見分ける一点：「寄生する」ならウイルス、「自分で増える」ならワーム、「なりすます」ならトロイの木馬。</p>
+
+  <h2>IDS・IPS・WAF</h2>
+  <ul>
+    <li><b>IDS</b>（侵入検知システム）：怪しい通信を<b>見つけて知らせる</b>。止めはしない。</li>
+    <li><b>IPS</b>（侵入防止システム）：怪しい通信を見つけて<b>止める</b>。</li>
+    <li><b>WAF</b>：<b>Web アプリへの攻撃</b>（SQL インジェクション・クロスサイトスクリプティングなど）に絞って防ぐ。</li>
+  </ul>
+  <p>見分ける一点：D（Detection）は検知、P（Prevention）は防止。Web アプリの話なら WAF。</p>
+
+  <h2>共通鍵暗号・公開鍵暗号</h2>
+  <ul>
+    <li><b>共通鍵暗号</b>：暗号化と復号に<b>同じ鍵</b>を使う。処理が速いが、鍵を相手に安全に渡すのが難しく、相手ごとに鍵が要る。</li>
+    <li><b>公開鍵暗号</b>：<b>受け取る人の公開鍵</b>で暗号化し、受け取る人だけが持つ<b>秘密鍵</b>で復号する。鍵を渡す問題がない代わりに、処理は遅い。</li>
+  </ul>
+  <p>見分ける一点：鍵が1種類なら共通鍵、ペアなら公開鍵。実際の通信（HTTPS など）では、両方を組み合わせて使います。</p>
+
+  <h2>暗号化とデジタル署名</h2>
+  <ul>
+    <li><b>暗号化</b>：中身を<b>読まれない</b>ようにする。受信者の公開鍵で暗号化する。</li>
+    <li><b>デジタル署名</b>：<b>誰が送ったか</b>と<b>書き換えられていないか</b>を確かめる。送信者の秘密鍵で署名し、送信者の公開鍵で確かめる。</li>
+  </ul>
+  <p>見分ける一点：秘密を守るなら暗号化、本人と改ざんの確認ならデジタル署名。署名で秘密鍵を使うのは<b>送る側</b>です。</p>
+
+  <h2>フィッシング・ソーシャルエンジニアリング</h2>
+  <ul>
+    <li><b>フィッシング</b>：本物そっくりのメールなどで<b>偽のサイト</b>に誘い、ID やパスワードを入力させる。</li>
+    <li><b>ソーシャルエンジニアリング</b>：技術ではなく<b>人のすき</b>を突いて情報を聞き出す。上司になりすました電話、肩越しののぞき見（ショルダーハッキング）、捨てた書類をあさる（トラッシング）など。</li>
+  </ul>
+  <p>見分ける一点：偽のサイトに誘導するならフィッシング、人をだまして直接聞き出すならソーシャルエンジニアリング。</p>
+
+  <h2>リスク対応の4つ</h2>
+  <ul>
+    <li><b>回避</b>：リスクのある活動そのものを<b>やめる</b>。</li>
+    <li><b>低減</b>：対策をして、起きる確率や被害を<b>小さくする</b>。</li>
+    <li><b>移転</b>：保険や外部委託で、損失を<b>ほかに負ってもらう</b>。</li>
+    <li><b>受容</b>（保有）：小さいリスクは対策せず<b>受け入れる</b>。</li>
+  </ul>
+  <p>見分ける一点：「やめる・減らす・渡す・受け入れる」。保険に入るのは移転です。</p>
+
+  <div class="promo">
+    <h2 style="margin-top:0">遊んで覚える、ITパスポートの学習ゲーム</h2>
+    <p>「勘違いから始まるITパスポート取得」は、会社の困りごとに知識のカードを出して片付けるカードゲームです。ゲームでは、それらしく見えて合わないカードを出すと「見当ちがい」になるので、似た用語の違いが自然と身につきます。過去問5年分500問と照らし合わせて、答えに要る知識をカード879枚にしました。体験版（研修〜第2章）もあります。</p>
+    <p><a class="btn primary" href="https://www.dlsite.com/home/work/=/product_id/RJ01759751.html">DLsite で見る</a></p>
+  </div>
+  <p class="meta">この記事とゲームは、ITパスポート試験の非公式の学習用です。IPA（独立行政法人情報処理推進機構）とは関係ありません。試験の範囲と出題の決まりは、IPA の公式サイト <a href="https://www.ipa.go.jp/shiken/kubun/ip.html">https://www.ipa.go.jp/shiken/kubun/ip.html</a> で確かめてください。</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Humashi Labs</span>
+    <span><a href="./">トップ</a> · <a href="press.html">Press kit</a></span>
+  </div>
+</footer>
+</body>
+</html>

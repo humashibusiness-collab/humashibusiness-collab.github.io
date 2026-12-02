@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ITパスポートの計算問題、まずはこの5つ | Humashi Labs</title>
+<meta name="description" content="ITパスポート試験でよく出る計算（損益分岐点・稼働率・2進数・EVM・転送時間）を、式と例題で短くまとめました。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>.box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}.box p{margin:4px 0}.promo{margin-top:40px;border:1px solid var(--accent);border-radius:12px;padding:16px 18px}</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="./">Humashi <span>Labs</span></a>
+    <nav class="nav" aria-label="サイト内">
+      <a href="./#works">作品</a>
+      <a href="playable.html">Playable ads</a>
+      <a href="press.html">配信・取材の方へ</a>
+      <a href="privacy.html">プライバシー</a>
+      <a href="./#contact">連絡先</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="hero">
+    <h1>ITパスポートの計算問題、まずはこの5つ</h1>
+    <p class="meta">2026-12-02　Humashi Labs</p>
+  </div>
+
+  <p>ITパスポート試験は暗記の試験と思われがちですが、毎回いくつか計算の問題が出ます。どれも式を一つ覚えれば解けるものです。ここでは、よく出る5つを式と例題でまとめます。</p>
+
+  <h2>1. 損益分岐点売上高</h2>
+  <p>利益がちょうど0になる売上高です。ストラテジ（経営）の分野で出ます。</p>
+  <div class="box"><p><b>損益分岐点売上高 ＝ 固定費 ÷（1 − 変動費率）</b></p><p>変動費率 ＝ 変動費 ÷ 売上高</p></div>
+  <p>例：固定費が300万円、変動費率が0.4のとき。300 ÷（1 − 0.4）＝ 300 ÷ 0.6 ＝ <b>500万円</b>。</p>
+  <p>売上100円のうち40円は変動費に消えるので、固定費の支払いに回せるのは60円。だから固定費を0.6で割る、と考えると覚えやすいです。</p>
+
+  <h2>2. 稼働率（直列と並列）</h2>
+  <p>システムが使える時間の割合です。テクノロジの分野で出ます。</p>
+  <div class="box"><p><b>稼働率 ＝ MTBF ÷（MTBF ＋ MTTR）</b></p><p>MTBF：故障から次の故障までの平均時間　MTTR：直すのにかかる平均時間</p></div>
+  <p>例：MTBF が450時間、MTTR が50時間なら、450 ÷ 500 ＝ <b>0.9</b>。</p>
+  <div class="box"><p><b>直列（全部動いて初めて動く）：A × B</b></p><p><b>並列（どれか1つ動けば動く）：1 −（1 − A）×（1 − B）</b></p></div>
+  <p>例：稼働率0.9の装置2台。直列なら 0.9 × 0.9 ＝ <b>0.81</b>。並列なら 1 − 0.1 × 0.1 ＝ <b>0.99</b>。並列は「両方とも止まる確率」を1から引く、と覚えます。</p>
+
+  <h2>3. 2進数と10進数</h2>
+  <p>2進数は、右の桁から 1・2・4・8・16… の重みがあり、1が立っている桁の重みを足すと10進数になります。</p>
+  <p>例：2進数の 1011 は、8 ＋ 0 ＋ 2 ＋ 1 ＝ <b>11</b>。</p>
+  <p>10進数を2進数にするときは、2で割った余りを下から並べます。13 なら 13÷2＝6 余り1、6÷2＝3 余り0、3÷2＝1 余り1、1÷2＝0 余り1 で、下から読んで <b>1101</b>。</p>
+
+  <h2>4. EVM（アーンドバリューマネジメント）</h2>
+  <p>プロジェクトの遅れと予算の超過を、お金の単位で見る方法です。マネジメントの分野で出ます。</p>
+  <div class="box"><p>PV：その日までに終わっている予定だった作業の予算</p><p>EV：実際に終わった作業の予算（出来高）</p><p>AC：実際にかかった費用</p><p><b>スケジュール差異 SV ＝ EV − PV</b>（マイナスなら遅れ）</p><p><b>コスト差異 CV ＝ EV − AC</b>（マイナスなら予算超過）</p></div>
+  <p>例：PV が100万円、EV が80万円、AC が90万円。SV ＝ 80 − 100 ＝ −20 で<b>遅れ</b>、CV ＝ 80 − 90 ＝ −10 で<b>予算超過</b>。どちらも「EV から引く」と覚えれば迷いません。</p>
+
+  <h2>5. データの転送時間</h2>
+  <div class="box"><p><b>転送時間 ＝ データ量（ビット）÷（回線速度 × 伝送効率）</b></p></div>
+  <p>例：100Mバイトのファイルを、100Mbps・伝送効率80%の回線で送るとき。バイトをビットに直すと 100 × 8 ＝ 800Mビット。実際の速さは 100 × 0.8 ＝ 80Mbps。800 ÷ 80 ＝ <b>10秒</b>。</p>
+  <p>ひっかけは「バイト（B）とビット（b）」です。回線速度はビットで書かれるので、データ量を8倍してから割ります。</p>
+
+  <h2>まとめ</h2>
+  <ul>
+    <li>損益分岐点：固定費 ÷（1 − 変動費率）</li>
+    <li>稼働率：直列は掛け算、並列は「1 − 両方止まる確率」</li>
+    <li>2進数：右から 1・2・4・8 の重みを足す</li>
+    <li>EVM：EV から PV を引けば遅れ、EV から AC を引けば超過</li>
+    <li>転送時間：バイトは8倍してビットに、回線速度には効率を掛ける</li>
+  </ul>
+
+  <div class="promo">
+    <h2 style="margin-top:0">遊んで覚える、ITパスポートの学習ゲーム</h2>
+    <p>「勘違いから始まるITパスポート取得」は、会社の困りごとに知識のカードを出して片付けるカードゲームです。ゲームには損益分岐点・稼働率・2進数などを練習できる「計算カード」が17種あります。過去問5年分500問と照らし合わせて、答えに要る知識をカード879枚にしました。体験版（研修〜第2章）もあります。</p>
+    <p><a class="btn primary" href="https://www.dlsite.com/home/work/=/product_id/RJ01759751.html">DLsite で見る</a></p>
+  </div>
+  <p class="meta">この記事とゲームは、ITパスポート試験の非公式の学習用です。IPA（独立行政法人情報処理推進機構）とは関係ありません。試験の範囲と出題の決まりは、IPA の公式サイト <a href="https://www.ipa.go.jp/shiken/kubun/ip.html">https://www.ipa.go.jp/shiken/kubun/ip.html</a> で確かめてください。</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Humashi Labs</span>
+    <span><a href="./">トップ</a> · <a href="press.html">Press kit</a></span>
+  </div>
+</footer>
+</body>
+</html>
